@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thai Karaoke — แปลงชื่อภาษาไทยเป็น Karaoke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+    <div class="bg-orb bg-orb-c"></div>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>ภาษาไทย → Karaoke</span>
+        </div>
+        <h1>
+          แปลงชื่อภาษาไทยเป็น
+          <span class="grad-text">Karaoke</span>
+        </h1>
+        <p class="lede">
+          ครอบคลุมทุกพยัญชนะ-สระ-วรรณยุกต์ในภาษาไทย เหมาะสำหรับใช้งานบนเอกสาร
+          พาสปอร์ต และฟอร์มออนไลน์ สร้างด้วย TypeScript ทำงานในเบราว์เซอร์ 100%
+          ไม่ส่งข้อมูลออกนอกเครื่อง
+        </p>
+        <div class="hero-stats">
+          <div><strong>44</strong><span>พยัญชนะ</span></div>
+          <div><strong>32+</strong><span>รูปสระ</span></div>
+          <div><strong>0</strong><span>การส่งข้อมูล</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- =========================================================== -->
+      <!-- Tab: Name Converter                                          -->
+      <!-- =========================================================== -->
+      <section class="card" aria-labelledby="t-name">
+        <div class="card-head">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5Z"/></svg></div>
+          <div>
+            <h2 id="t-name">แปลงชื่อ-นามสกุล</h2>
+            <p class="muted">ใส่ชื่อจริงและนามสกุลเป็นภาษาไทย ระบบจะแสดง Karaoke แบบทางการ</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>ชื่อจริง (First name)</span>
+            <input id="firstName" type="text" placeholder="เช่น สมชาย" autocomplete="off" />
+          </label>
+          <label>
+            <span>นามสกุล (Last name)</span>
+            <input id="lastName" type="text" placeholder="เช่น ใจดี" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="result-row">
+          <div class="result-card">
+            <span class="result-label">First name</span>
+            <span class="result-value" id="outFirst">—</span>
+            <button class="copy-btn" data-copy="outFirst" aria-label="คัดลอก">คัดลอก</button>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Last name</span>
+            <span class="result-value" id="outLast">—</span>
+            <button class="copy-btn" data-copy="outLast" aria-label="คัดลอก">คัดลอก</button>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Full name</span>
+            <span class="result-value" id="outFull">—</span>
+            <button class="copy-btn" data-copy="outFull" aria-label="คัดลอก">คัดลอก</button>
+          </div>
+        </div>
+
+        <div class="quick-fill">
+          <span class="muted">ลองตัวอย่าง:</span>
+          <button class="chip" data-first="สมชาย" data-last="ใจดี">สมชาย ใจดี</button>
+          <button class="chip" data-first="กิตติพงษ์" data-last="รัตนวงศ์">กิตติพงษ์ รัตนวงศ์</button>
+          <button class="chip" data-first="ประเสริฐ" data-last="ศิริธรรม">ประเสริฐ ศิริธรรม</button>
+          <button class="chip" data-first="ธนกร" data-last="แสงทอง">ธนกร แสงทอง</button>
+          <button class="chip" data-first="มาลี" data-last="ดวงดี">มาลี ดวงดี</button>
+          <button class="chip" data-first="อภิชาติ" data-last="บุญมา">อภิชาติ บุญมา</button>
+        </div>
+      </section>
+
+      <!-- =========================================================== -->
+      <!-- Tab: Free-form converter                                     -->
+      <!-- =========================================================== -->
+      <section class="card" aria-labelledby="t-text">
+        <div class="card-head">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3Zm0 6h12v2H3Zm0 6h18v2H3Zm14-7 4 4-4 4v-3h-3v-2h3Z"/></svg></div>
+          <div>
+            <h2 id="t-text">แปลงข้อความอิสระ</h2>
+            <p class="muted">พิมพ์อะไรก็ได้ ระบบจะแปลงเฉพาะส่วนที่เป็นภาษาไทย</p>
+          </div>
+        </div>
+
+        <div class="grid-2 grid-equal">
+          <label>
+            <span>ภาษาไทย</span>
+            <textarea id="textIn" rows="6" placeholder="พิมพ์ข้อความภาษาไทยที่นี่..."></textarea>
+          </label>
+          <label>
+            <span>Karaoke</span>
+            <textarea id="textOut" rows="6" readonly placeholder="ผลลัพธ์จะแสดงที่นี่"></textarea>
+          </label>
+        </div>
+
+        <div class="options">
+          <fieldset>
+            <legend>การคั่นพยางค์</legend>
+            <label class="radio"><input type="radio" name="sep" value="none" checked /><span>ติดกัน</span></label>
+            <label class="radio"><input type="radio" name="sep" value="hyphen" /><span>ขีด -</span></label>
+            <label class="radio"><input type="radio" name="sep" value="space" /><span>เว้นวรรค</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>ตัวพิมพ์</legend>
+            <label class="radio"><input type="radio" name="cap" value="none" checked /><span>พิมพ์เล็ก</span></label>
+            <label class="radio"><input type="radio" name="cap" value="first" /><span>ตัวแรกใหญ่</span></label>
+            <label class="radio"><input type="radio" name="cap" value="upper" /><span>ตัวใหญ่ทั้งหมด</span></label>
+          </fieldset>
+        </div>
+
+        <div class="action-row">
+          <button class="copy-btn full" id="copyText">คัดลอกผลลัพธ์</button>
+          <button class="ghost-btn" id="clearText">ล้างข้อความ</button>
+        </div>
+      </section>
+
+      <!-- =========================================================== -->
+      <!-- Syllable breakdown                                           -->
+      <!-- =========================================================== -->
+      <section class="card" aria-labelledby="t-syll">
+        <div class="card-head">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 7l10 5 10-5Zm-9.99 9.04L12 16.06l9.99-5.02V13L12 18l-9.99-4.95Zm0 4L12 20l9.99-4.96V17L12 22l-9.99-4.95Z"/></svg></div>
+          <div>
+            <h2 id="t-syll">การตัดพยางค์</h2>
+            <p class="muted">ดูว่าระบบตัดพยางค์อย่างไร และแต่ละพยางค์อ่านว่าอะไร</p>
+          </div>
+        </div>
+        <div class="syllable-row" id="syllRow">
+          <span class="muted">พิมพ์ในช่องด้านบนเพื่อดูการตัดพยางค์</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built with <a href="https://github.com/jamekyo84-cloud/testthai">thai-karaoke</a> ·
+        แปลงในเบราว์เซอร์ทั้งหมด ไม่มีการส่งข้อมูลออกนอกเครื่อง
+      </p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

@@ -22,6 +22,18 @@ reads naturally on IDs, forms, and passports, but it also works for arbitrary Th
 - Preserves **non-Thai characters** unchanged so mixed text works (`hello สมชาย!` → `hello somchai!`).
 - Plain output by default, with optional syllable separators and capitalization modes.
 
+## Try it in your browser
+
+A self-contained demo lives in [`demo/`](./demo). After cloning:
+
+```bash
+npm install
+npm run demo            # serves http://localhost:8080
+```
+
+The demo bundles the library with esbuild and runs entirely in the
+browser — no data leaves your machine.
+
 ## Installation
 
 ```bash
