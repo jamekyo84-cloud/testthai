@@ -24,7 +24,10 @@ reads naturally on IDs, forms, and passports, but it also works for arbitrary Th
 
 ## Try it in your browser
 
-A self-contained demo lives in [`demo/`](./demo). After cloning:
+🌐 **Live demo:** https://jamekyo84-cloud.github.io/testthai/
+(เปิด GitHub Pages บน branch `gh-pages` ให้ก่อนหนึ่งครั้ง — ดูคำแนะนำในส่วน *Enabling the live demo* ด้านล่าง)
+
+A self-contained demo also lives in [`demo/`](./demo). After cloning:
 
 ```bash
 npm install
@@ -33,6 +36,23 @@ npm run demo            # serves http://localhost:8080
 
 The demo bundles the library with esbuild and runs entirely in the
 browser — no data leaves your machine.
+
+### Enabling the live demo (one-time, ~30 seconds)
+
+The repo already has a pre-built `gh-pages` branch and a GitHub
+Actions workflow ready to go. To turn the live URL on:
+
+1. Open **Settings → Pages** in GitHub
+   (https://github.com/jamekyo84-cloud/testthai/settings/pages).
+2. Under **Source**, choose **Deploy from a branch**.
+3. Pick branch **`gh-pages`** and folder **`/ (root)`**, then **Save**.
+4. After ~30 seconds the demo will be live at
+   https://jamekyo84-cloud.github.io/testthai/.
+
+After that the included `.github/workflows/deploy-demo.yml` keeps the
+demo in sync automatically every time `main` is updated (you can
+switch the source to "GitHub Actions" instead of the branch later if
+you prefer).
 
 ## Installation
 
