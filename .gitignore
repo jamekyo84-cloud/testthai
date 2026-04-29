@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.vscode/
+.idea/
+
+# Demo build output is committed so the demo opens directly from
+# a clean checkout — no node_modules required. Re-build with
+# `npm run build:demo`.
+!demo/thai-karaoke.js

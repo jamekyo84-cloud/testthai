@@ -1,0 +1,47 @@
+{
+  "name": "thai-karaoke",
+  "version": "1.0.0",
+  "description": "Thai to Karaoke (romanized) transliteration library. Covers all Thai letters and is tuned for Thai personal names (first name + surname).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.js",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:demo": "esbuild src/index.ts --bundle --format=esm --outfile=demo/thai-karaoke.js --target=es2019 --sourcemap",
+    "demo": "npm run build:demo && node -e \"require('http').createServer((q,s)=>{const f=require('fs'),p=require('path');let u=q.url==='/'?'/index.html':q.url;const fp=p.join('demo',u);try{const ext=p.extname(fp);const t=ext==='.html'?'text/html':ext==='.js'?'application/javascript':ext==='.css'?'text/css':'application/octet-stream';s.writeHead(200,{'Content-Type':t});s.end(f.readFileSync(fp));}catch(e){s.writeHead(404);s.end('not found');}}).listen(8080,()=>console.log('demo: http://localhost:8080'))\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "clean": "rm -rf dist demo/thai-karaoke.js demo/thai-karaoke.js.map"
+  },
+  "keywords": [
+    "thai",
+    "karaoke",
+    "romanization",
+    "transliteration",
+    "rtgs",
+    "thai-name",
+    "thai-to-english"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.28.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.ts"
+    ]
+  }
+}
